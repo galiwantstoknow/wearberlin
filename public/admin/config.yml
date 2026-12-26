@@ -6,7 +6,7 @@
 
 backend:
   name: github
-  repo: YOUR-GITHUB-ACCOUNT/wear-berlin   # ← change to the real repository
+  repo: galiwantstoknow/wearberlin
   branch: main
   # Optional "Sign in with GitHub" button: deploy the free sveltia-cms-auth
   # Cloudflare Worker and put its URL here (docs/CMS.md). Without it, sign in

@@ -179,7 +179,6 @@ The rest of the site stays as it is. An earlier prototype of exactly this integr
 - [ ] Instagram handle (CMS → Site settings → Contact & social).
 - [ ] Stores and events: add in the CMS as they are confirmed. Until then, Find Us shows the "Coming soon" text.
 - [ ] Proofread the German text.
-- [ ] Set `repo:` in `public/admin/config.yml` to the real GitHub repository.
 
 ## Ownership
 

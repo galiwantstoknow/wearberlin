@@ -10,7 +10,7 @@ The CMS signs in with **GitHub**. Each team member needs a GitHub account with w
 
 **Option A: access token (no setup)**
 1. GitHub → Settings → Developer settings → **Personal access tokens → Fine-grained tokens → Generate new token**.
-2. Repository access: only the `wear-berlin` repository.
+2. Repository access: only the `wearberlin` repository.
 3. Permissions: **Contents: Read and write**.
 4. Open `/admin/`, choose **Sign in with Token** and paste the token. Keep it private. It works like a password.
 
