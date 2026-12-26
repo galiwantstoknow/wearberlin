@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logo/wear-berlin-logo.png';
-import { href, site, t, type Lang } from '../lib/site';
+import { enquirySubject, href, mailto, site, t, type Lang } from '../lib/site';
 
 interface Props { lang: Lang; path: string }
 const { lang, path } = Astro.props;
@@ -33,7 +33,7 @@ const ig = site.instagram ? `https://www.instagram.com/${site.instagram}/` : '';
       <h2>{t(lang, 'footer.contact')}</h2>
       <ul>
         <li><a href={href(lang, '/contact/')}>{t(lang, 'footer.general')}</a></li>
-        <li><a href={href(lang, '/contact/?type=purchase')}>{t(lang, 'footer.purchase')}</a></li>
+        <li><a href={mailto(enquirySubject(lang, 'purchase'))}>{t(lang, 'footer.purchase')}</a></li>
         <li><a href={href(lang, '/partners/')}>{t(lang, 'footer.partners')}</a></li>
         {ig && <li><a href={ig} target="_blank" rel="noopener">Instagram</a></li>}
       </ul>

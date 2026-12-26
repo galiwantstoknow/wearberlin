@@ -2,7 +2,7 @@
 
 The content editor is at **https://wearberlin.com/admin/** (Sveltia CMS).
 
-Every time you save, the change is committed to the GitHub repository and Cloudflare Pages rebuilds the site. Changes are live after about **1–2 minutes**.
+Every time you save, the change is committed to the GitHub repository and GitHub Pages rebuilds the site. Changes are live after about **1–2 minutes**.
 
 ## Signing in
 
@@ -62,4 +62,4 @@ Impressum, Privacy Policy, Shipping Enquiries and Right of Withdrawal, each in E
 ## If something goes wrong
 
 - GitHub keeps every version, so any change can be undone: repository → History → Revert.
-- If a build fails (for example because of an image in the wrong folder), the previous version stays online. Cloudflare Pages → Deployments shows the error message.
+- If a build fails (for example because of an image in the wrong folder), the previous version stays online. The repository's **Actions** tab shows the error message.

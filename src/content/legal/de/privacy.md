@@ -12,11 +12,11 @@ E-Mail: [info@wearberlin.com](mailto:info@wearberlin.com)
 
 ## 2. Hosting
 
-Diese Website wird von Cloudflare, Inc. (Cloudflare Pages) bereitgestellt. Beim Besuch der Website werden technisch notwendige Daten wie IP-Adresse, Datum und Uhrzeit des Zugriffs sowie Browserinformationen verarbeitet, um die Website auszuliefern und sicher zu betreiben (Art. 6 Abs. 1 lit. f DSGVO). [Angaben zu Speicherdauer und Drittlandübermittlung werden ergänzt.]
+Diese Website wird über GitHub Pages (GitHub, Inc., USA) bereitgestellt. Beim Besuch der Website werden technisch notwendige Daten wie IP-Adresse, Datum und Uhrzeit des Zugriffs sowie Browserinformationen verarbeitet, um die Website auszuliefern und sicher zu betreiben (Art. 6 Abs. 1 lit. f DSGVO). [Angaben zu Speicherdauer und Drittlandübermittlung werden ergänzt.]
 
-## 3. Anfrageformulare und E-Mail
+## 3. Kontakt per E-Mail
 
-Wenn du uns eine Anfrage sendest, verarbeiten wir deine Angaben (Name, E-Mail-Adresse, Nachricht und je nach Formular Produkt, Lieferland, Ladenname, Stadt und Website), um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. b und f DSGVO). Formularanfragen werden über Formspree (Formspree, Inc., USA) übermittelt und an unser E-Mail-Postfach zugestellt. [Angaben zu Auftragsverarbeitung, Drittlandübermittlung und Speicherdauer werden ergänzt.]
+Wenn du uns eine E-Mail schreibst, verarbeiten wir deine E-Mail-Adresse, den Inhalt deiner Nachricht und die von dir mitgeteilten Angaben (zum Beispiel Name, Produkt und Lieferland), um deine Anfrage zu beantworten und im Fall einer Bestellung den Kauf abzuwickeln (Art. 6 Abs. 1 lit. b und f DSGVO). [Angaben zu E-Mail-Anbieter, Speicherdauer und Löschung werden ergänzt.]
 
 ## 4. Analyse
 

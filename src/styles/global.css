@@ -308,22 +308,7 @@ img.is-render { object-fit: contain !important; }
 
 /* ---- Forms ------------------------------------------------------------- */
 
-.form { max-width: 560px; }
-.field { margin-bottom: 20px; }
-.field label, .field-label { display: block; font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
-.field label .opt { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--muted); }
-.select, .input, .textarea {
-  width: 100%; min-height: 48px; padding: 12px 14px;
-  border: 1px solid var(--black); border-radius: 0; background: var(--white);
-}
-.textarea { min-height: 160px; resize: vertical; }
-.select { appearance: none; padding-right: 40px; background-image: linear-gradient(45deg, transparent 50%, var(--black) 50%), linear-gradient(135deg, var(--black) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
-.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
-.form__note { font-size: 12px; color: var(--muted); margin: 0 0 20px; }
-.form__note a { text-decoration: underline; text-underline-offset: 2px; }
 .form-status:not(:empty) { font-size: 13px; margin: 16px 0 0; padding-left: 12px; border-left: 2px solid var(--orange); }
-.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-.form [hidden] { display: none; }
 
 /* ---- Find Us ----------------------------------------------------------- */
 
@@ -438,8 +423,7 @@ img.is-render { object-fit: contain !important; }
   .diptych, .categories { grid-template-columns: 1fr; }
   .feature .editorial-img { aspect-ratio: 4 / 3; }
   .locations { grid-template-columns: 1fr; }
-  .buy-row, .field-row { grid-template-columns: 1fr; }
-  .accordion dl { grid-template-columns: 1fr; gap: 2px; }
+  .buy-row,   .accordion dl { grid-template-columns: 1fr; gap: 2px; }
   .accordion dd { margin-bottom: 10px; }
 }
 

@@ -27,7 +27,6 @@ const fullTitle = title === 'WEAR BERLIN' ? 'WEAR BERLIN — Wear the city.' : `
 const og = await getImage({ src: image ?? img(editorial.hero1.image), width: 1200, format: 'jpg' });
 
 const gaId = import.meta.env.PUBLIC_GA4_ID ?? '';
-const formspree = import.meta.env.PUBLIC_FORMSPREE_ENDPOINT ?? '';
 ---
 <!doctype html>
 <html lang={lang}>
@@ -54,7 +53,7 @@ const formspree = import.meta.env.PUBLIC_FORMSPREE_ENDPOINT ?? '';
   <link rel="sitemap" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/sitemap-index.xml`}>
   {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 </head>
-<body data-lang={lang} data-ga-id={gaId} data-formspree={formspree}>
+<body data-lang={lang} data-ga-id={gaId}>
   <Header lang={lang} path={path} />
   <main id="main">
     <slot />

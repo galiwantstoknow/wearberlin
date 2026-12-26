@@ -19,6 +19,17 @@ export function t(lang: Lang, key: UIKey, vars?: Record<string, string>) {
 
 export const copy = (lang: Lang) => copyData[lang];
 
+/** mailto: link to the contact address with a ready-made subject line. */
+export function mailto(subject?: string) {
+  return `mailto:${site.email}` + (subject ? `?subject=${encodeURIComponent(subject)}` : '');
+}
+
+/** Email subjects for the enquiry buttons, in the visitor's language. */
+export function enquirySubject(lang: Lang, kind: 'general' | 'purchase' | 'stockist', piece?: string) {
+  const label = t(lang, kind === 'purchase' ? 'mail.purchase' : kind === 'stockist' ? 'mail.stockist' : 'mail.general');
+  return `WEAR BERLIN — ${label}${piece ? ': ' + piece : ''}`;
+}
+
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 /** Language-neutral path ('/rings/do-ner/') → link for that language. */

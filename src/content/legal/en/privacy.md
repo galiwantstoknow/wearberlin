@@ -12,11 +12,11 @@ Email: [info@wearberlin.com](mailto:info@wearberlin.com)
 
 ## 2. Hosting
 
-This website is hosted by Cloudflare, Inc. (Cloudflare Pages). When you visit the website, technically necessary data such as your IP address, date and time of access and browser information are processed to deliver the website and keep it secure (Art. 6 (1) (f) GDPR). [Details on storage period and international transfers to be provided.]
+This website is hosted on GitHub Pages (GitHub, Inc., USA). When you visit the website, technically necessary data such as your IP address, date and time of access and browser information are processed to deliver the website and keep it secure (Art. 6 (1) (f) GDPR). [Details on storage period and international transfers to be provided.]
 
-## 3. Enquiry forms and email
+## 3. Contact by email
 
-When you send us an enquiry, we process the details you enter (name, email address, your message and, depending on the form, product, delivery country, store name, city and website) to answer your enquiry (Art. 6 (1) (b) and (f) GDPR). Form submissions are transmitted via Formspree (Formspree, Inc., USA) and delivered to our email inbox. [Details on the data processing agreement, international transfers and storage period to be provided.]
+When you email us, we process your email address, the content of your message and any details you include (for example name, product and delivery country) to answer your enquiry and, if you order, to process your purchase (Art. 6 (1) (b) and (f) GDPR). [Email provider, storage period and deletion to be provided.]
 
 ## 4. Analytics
 

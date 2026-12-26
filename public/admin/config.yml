@@ -1,6 +1,6 @@
 # ============================================================================
 # WEAR BERLIN — content editor (Sveltia CMS) at wearberlin.com/admin/
-# Every save becomes a commit in the GitHub repository, and Cloudflare Pages
+# Every save becomes a commit in the GitHub repository, and GitHub Pages
 # rebuilds the site automatically (about 1–2 minutes). See docs/CMS.md.
 # ============================================================================
 

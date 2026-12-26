@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import EnquiryForm from '../components/EnquiryForm.astro';
-import { copy, href, site, t, type Lang } from '../lib/site';
+import EditorialImage from '../components/EditorialImage.astro';
+import { copy, enquirySubject, href, mailto, site, t, type Lang } from '../lib/site';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -14,13 +14,22 @@ const ig = site.instagram ? `https://www.instagram.com/${site.instagram}/` : '';
       <div class="accent-bar" aria-hidden="true"></div>
       <p class="lead">{t(lang, 'contact.intro')}</p>
       <p class="lead">{copy(lang).direct_text}</p>
-      <p style="margin:32px 0 4px"><a class="text-link" href={`mailto:${site.email}`}>{site.email}</a></p>
+      <p class="lead" style="margin:32px 0 8px">
+        <a class="text-link" href={mailto(enquirySubject(lang, 'general'))}
+           data-track="email_click" data-track-params={JSON.stringify({ lead_type: 'general' })}>{site.email}</a>
+      </p>
       {ig && <p style="margin:0 0 4px"><a class="text-link" href={ig} target="_blank" rel="noopener">Instagram</a></p>}
-      <p class="muted" style="margin:0 0 24px">{t(lang, 'contact.location')}</p>
-      <p><a class="link-arrow" href={href(lang, '/partners/')}>{t(lang, 'cta.becomeStockist')}</a></p>
+      <p class="muted" style="margin:0 0 32px">{t(lang, 'contact.location')}</p>
+      <div class="actions">
+        <a class="btn" href={mailto(enquirySubject(lang, 'general'))}
+           data-track="email_click" data-track-params={JSON.stringify({ lead_type: 'general' })}>{t(lang, 'cta.email')}</a>
+        <a class="btn btn--ghost" href={mailto(enquirySubject(lang, 'purchase'))}
+           data-track="email_click" data-track-params={JSON.stringify({ lead_type: 'purchase' })}>{t(lang, 'cta.emailPurchase')}</a>
+      </div>
+      <p style="margin-top:32px"><a class="link-arrow" href={href(lang, '/partners/')}>{t(lang, 'cta.becomeStockist')}</a></p>
     </section>
-    <section aria-label={t(lang, 'contact.title')}>
-      <EnquiryForm lang={lang} kind="contact" />
+    <section aria-label="WEAR BERLIN campaign">
+      <EditorialImage name="details1" lang={lang} eager sizes="(max-width: 900px) 100vw, 50vw" />
     </section>
   </div>
 </Base>

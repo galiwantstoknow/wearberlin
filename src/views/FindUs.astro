@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Locations from '../components/Locations.astro';
-import { copy, href, t, type Lang } from '../lib/site';
+import { copy, enquirySubject, href, mailto, t, type Lang } from '../lib/site';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -24,7 +24,8 @@ const c = copy(lang);
         <h2 class="headline">{c.direct_text}</h2>
       </div>
       <div class="actions">
-        <a class="btn" href={href(lang, '/contact/?type=purchase')}>{t(lang, 'cta.enquire')}</a>
+        <a class="btn" href={mailto(enquirySubject(lang, 'purchase'))}
+           data-track="email_click" data-track-params={JSON.stringify({ lead_type: 'purchase' })}>{t(lang, 'cta.enquire')}</a>
         <a class="link-arrow" href={href(lang, '/partners/')}>{t(lang, 'cta.becomeStockist')}</a>
       </div>
     </div>

@@ -2,7 +2,7 @@
 import { Picture, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import ProductGrid from '../components/ProductGrid.astro';
-import { catLabel, copy, getProducts, href, img, price, productPath, site, specs, t, type Lang, type Product } from '../lib/site';
+import { catLabel, copy, enquirySubject, getProducts, href, img, mailto, price, productPath, site, specs, t, type Lang, type Product } from '../lib/site';
 
 interface Props { lang: Lang; product: Product }
 const { lang, product: p } = Astro.props;
@@ -74,7 +74,7 @@ const jsonLd = {
       </dl>
 
       <div class="buy-row">
-        <a class="btn" href={href(lang, `/contact/?type=purchase&product=${p.id}`)}
+        <a class="btn" href={mailto(enquirySubject(lang, 'purchase', label))}
            data-track="enquire_click" data-track-params={JSON.stringify(trackItem)}>{t(lang, 'cta.enquire')}</a>
         <a class="btn btn--ghost" href={href(lang, '/find-us/')}
            data-track="find_in_store_click" data-track-params={JSON.stringify(trackItem)}>{t(lang, 'cta.findInStore')}</a>

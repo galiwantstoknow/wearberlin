@@ -1,14 +1,13 @@
 /* ==========================================================================
    WEAR BERLIN — browser behaviour
    Mobile menu, cookie consent, Google Analytics (only after consent),
-   event tracking, enquiry forms and the Find Us date filter.
+   event tracking and the Find Us date filter.
    ========================================================================== */
 
 export {};
 
 const body = document.body;
 const GA_ID = body.dataset.gaId || '';
-const FORM_ENDPOINT = body.dataset.formspree || '';
 const CONSENT_KEY = 'wb-consent';
 
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
@@ -134,80 +133,6 @@ $$('script[data-track-view]').forEach(s => {
     const { name, params } = JSON.parse(s.textContent || '{}');
     if (name) track(name, params);
   } catch { /* ignore */ }
-});
-
-/* ---- Enquiry forms -----------------------------------------------------
-   Sent to Formspree, which forwards them to info@wearberlin.com. */
-
-const params = new URLSearchParams(location.search);
-
-$$<HTMLFormElement>('form[data-enquiry]').forEach(form => {
-  const loadedAt = Date.now();
-  const status = $('.form-status', form)!;
-  const btn = $<HTMLButtonElement>('button[type="submit"]', form)!;
-  const topic = $<HTMLSelectElement>('[name="topic"]', form);
-  const product = $<HTMLSelectElement>('[name="product"]', form);
-  const msg = (key: string) => (form.dataset[key] || '');
-
-  // Pre-select from the link, e.g. /contact/?type=purchase&product=ring-do-ner
-  if (topic && params.get('type') === 'purchase') topic.value = 'purchase';
-  if (product && params.get('product')) {
-    const opt = $$<HTMLOptionElement>('option', product).find(o => o.dataset.id === params.get('product'));
-    if (opt) { opt.selected = true; if (topic) topic.value = 'purchase'; }
-  }
-
-  // Product and country only apply to purchase enquiries
-  const purchaseOnly = $$<HTMLInputElement | HTMLSelectElement>('[data-purchase-only]', form);
-  const syncTopic = () => {
-    const isPurchase = !topic || topic.value === 'purchase';
-    purchaseOnly.forEach(f => {
-      const field = f.closest<HTMLElement>('.field')!;
-      field.hidden = !isPurchase;
-      f.disabled = !isPurchase;
-      f.required = isPurchase;
-    });
-  };
-  if (topic) { topic.addEventListener('change', syncTopic); syncTopic(); }
-
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    if (!form.reportValidity()) return;
-
-    const data = new FormData(form);
-    const type = topic ? topic.value : form.dataset.enquiry!;
-    const done = () => {
-      form.reset();
-      if (topic) syncTopic();
-      status.textContent = msg('success');
-    };
-
-    // Spam traps: hidden field filled in, or sent faster than a person can type
-    if (data.get('_gotcha') || Date.now() - loadedAt < 3000) { done(); return; }
-    if (!FORM_ENDPOINT) { status.textContent = msg('notConfigured'); return; }
-
-    const labels: Record<string, string> = { general: 'General enquiry', purchase: 'Purchase enquiry', stockist: 'Stockist enquiry' };
-    const piece = type === 'purchase' ? String(data.get('product') || '') : '';
-    data.set('_subject', `WEAR BERLIN — ${labels[type] || 'Enquiry'}${piece ? ': ' + piece : ''}`);
-    data.set('enquiry_type', type);
-    data.set('language', body.dataset.lang || 'en');
-    data.set('page', location.pathname);
-
-    btn.disabled = true;
-    status.textContent = msg('sending');
-    try {
-      const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { Accept: 'application/json' }, body: data });
-      if (!res.ok) throw new Error(String(res.status));
-      track('generate_lead', {
-        lead_type: type,
-        item_name: piece || undefined,
-        delivery_country: type === 'purchase' ? String(data.get('country') || '') : undefined
-      });
-      done();
-    } catch {
-      status.textContent = msg('error');
-    }
-    btn.disabled = false;
-  });
 });
 
 /* ---- Find Us: hide dates that have passed since the last site update --- */
