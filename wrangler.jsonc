@@ -1,0 +1,10 @@
+// Cloudflare deployment settings (Workers static assets). The site is fully
+// static: `npm run build` writes it to dist/, and Cloudflare serves that folder.
+{
+  "name": "wearberlin",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
