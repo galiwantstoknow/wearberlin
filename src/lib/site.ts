@@ -19,12 +19,14 @@ export function t(lang: Lang, key: UIKey, vars?: Record<string, string>) {
 
 export const copy = (lang: Lang) => copyData[lang];
 
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 /** Language-neutral path ('/rings/do-ner/') → link for that language. */
 export function href(lang: Lang, path: string) {
   const p = path.startsWith('/') ? path : '/' + path;
   const [base, rest] = p.split(/(?=[?#])/);
   const withSlash = base.endsWith('/') ? base : base + '/';
-  return (lang === 'de' ? '/de' + withSlash : withSlash) + (rest ?? '');
+  return BASE + (lang === 'de' ? '/de' + withSlash : withSlash) + (rest ?? '');
 }
 
 export const otherLang = (lang: Lang): Lang => (lang === 'en' ? 'de' : 'en');

@@ -7,7 +7,7 @@ Not in Berlin? Get in touch to enquire about availability and direct shipping.
 
 ## How it works
 
-1. Send us a [purchase enquiry](/contact/?type=purchase) with the pieces you would like and your delivery country.
+1. Send us a [purchase enquiry](../contact/?type=purchase) with the pieces you would like and your delivery country.
 2. We reply by email with availability, the total price including shipping, and how to pay.
 3. Your order is only placed once you accept our offer. This website does not take binding orders or payments.
 
@@ -21,7 +21,7 @@ Shipping costs and delivery times depend on the destination and are confirmed in
 
 ## Right of withdrawal
 
-When you buy from us by email, you have a 14-day right of withdrawal. The full [withdrawal information](/withdrawal/) is sent with your order confirmation.
+When you buy from us by email, you have a 14-day right of withdrawal. The full [withdrawal information](../withdrawal/) is sent with your order confirmation.
 
 ## Questions
 

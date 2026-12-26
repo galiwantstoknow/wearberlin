@@ -20,7 +20,7 @@ Wenn du uns eine Anfrage sendest, verarbeiten wir deine Angaben (Name, E-Mail-Ad
 
 ## 4. Analyse
 
-Nur mit deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG) verwenden wir Google Analytics 4 (Google Ireland Ltd.), um zu verstehen, wie unsere Website genutzt wird – zum Beispiel welche Seiten und Produkte angesehen werden, wie Besucher uns finden und welche Schaltflächen genutzt werden. Google Analytics wird erst nach deiner Einwilligung geladen. Du kannst deine Einwilligung jederzeit in den [Cookie-Einstellungen](/de/cookies/) widerrufen. [Angaben zu erhobenen Daten, Speicherdauer und Drittlandübermittlung werden ergänzt.]
+Nur mit deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG) verwenden wir Google Analytics 4 (Google Ireland Ltd.), um zu verstehen, wie unsere Website genutzt wird – zum Beispiel welche Seiten und Produkte angesehen werden, wie Besucher uns finden und welche Schaltflächen genutzt werden. Google Analytics wird erst nach deiner Einwilligung geladen. Du kannst deine Einwilligung jederzeit in den [Cookie-Einstellungen](../cookies/) widerrufen. [Angaben zu erhobenen Daten, Speicherdauer und Drittlandübermittlung werden ergänzt.]
 
 ## 5. Cookies und lokaler Speicher
 

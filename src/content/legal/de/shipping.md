@@ -7,7 +7,7 @@ Nicht in Berlin? Schreib uns, um Verfügbarkeit und Direktversand anzufragen.
 
 ## So funktioniert es
 
-1. Schick uns eine [Kaufanfrage](/de/contact/?type=purchase) mit den gewünschten Stücken und deinem Lieferland.
+1. Schick uns eine [Kaufanfrage](../contact/?type=purchase) mit den gewünschten Stücken und deinem Lieferland.
 2. Wir antworten per E-Mail mit Verfügbarkeit, Gesamtpreis inklusive Versand und den Zahlungsmöglichkeiten.
 3. Deine Bestellung kommt erst zustande, wenn du unser Angebot annimmst. Diese Website nimmt keine verbindlichen Bestellungen oder Zahlungen entgegen.
 
@@ -21,7 +21,7 @@ Versandkosten und Lieferzeiten hängen vom Zielort ab und werden in unserem Ange
 
 ## Widerrufsrecht
 
-Wenn du per E-Mail bei uns kaufst, hast du ein 14-tägiges Widerrufsrecht. Die vollständige [Widerrufsbelehrung](/de/withdrawal/) erhältst du mit deiner Bestellbestätigung.
+Wenn du per E-Mail bei uns kaufst, hast du ein 14-tägiges Widerrufsrecht. Die vollständige [Widerrufsbelehrung](../withdrawal/) erhältst du mit deiner Bestellbestätigung.
 
 ## Fragen
 

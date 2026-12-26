@@ -20,7 +20,7 @@ When you send us an enquiry, we process the details you enter (name, email addre
 
 ## 4. Analytics
 
-Only with your consent (Art. 6 (1) (a) GDPR, § 25 (1) TDDDG) we use Google Analytics 4 (Google Ireland Ltd.) to understand how our website is used — for example which pages and products are viewed, how visitors find us and which buttons are used. Google Analytics is not loaded before you consent. You can withdraw your consent at any time in the [Cookie Settings](/cookies/). [Details on data collected, storage period and international transfers to be provided.]
+Only with your consent (Art. 6 (1) (a) GDPR, § 25 (1) TDDDG) we use Google Analytics 4 (Google Ireland Ltd.) to understand how our website is used — for example which pages and products are viewed, how visitors find us and which buttons are used. Google Analytics is not loaded before you consent. You can withdraw your consent at any time in the [Cookie Settings](../cookies/). [Details on data collected, storage period and international transfers to be provided.]
 
 ## 5. Cookies and local storage
 
