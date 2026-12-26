@@ -331,7 +331,7 @@ img.is-render { object-fit: contain !important; }
 .event p { margin: 0; }
 .event__hours { white-space: pre-line; }
 
-.empty-note { font-size: clamp(16px, 1.6vw, 20px); max-width: 40ch; margin: 0 0 20px; }
+.empty-note { font-size: clamp(15px, 1.4vw, 18px); max-width: 56ch; margin: 0 0 20px; }
 
 .split-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; }
 .split-cta .headline { font-size: clamp(24px, 3vw, 36px); }
