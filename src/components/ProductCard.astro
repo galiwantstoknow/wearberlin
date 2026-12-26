@@ -1,0 +1,29 @@
+---
+import { Picture } from 'astro:assets';
+import { catLabel, href, img, price, productPath, type Lang, type Product } from '../lib/site';
+
+interface Props {
+  product: Product;
+  lang: Lang;
+  showCategory?: boolean;
+}
+const { product: p, lang, showCategory = false } = Astro.props;
+const render = img(p.data.render);
+const hover = img(p.data.images[0]);
+const sizes = '(max-width: 900px) 50vw, 33vw';
+---
+<a class="card" href={href(lang, productPath(p))}>
+  <div class="card__media">
+    {render
+      ? <Picture src={render} alt={`${p.data.name} ${catLabel(lang, p)}`} class="is-render" widths={[400, 700, 1000]} sizes={sizes} formats={['webp']} loading="lazy" />
+      : <div class="placeholder">{lang === 'de' ? 'Bild folgt' : 'Image coming soon'}</div>}
+    {hover && <Picture src={hover} alt="" class="is-secondary" widths={[400, 700, 1000]} sizes={sizes} formats={['webp']} loading="lazy" />}
+  </div>
+  <div class="card__info">
+    <div>
+      <div class="card__name">{p.data.name}</div>
+      {showCategory && <div class="card__cat">{catLabel(lang, p)}</div>}
+    </div>
+    <div class="card__price">{price(lang, p.data.price)}</div>
+  </div>
+</a>

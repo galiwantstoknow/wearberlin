@@ -1,0 +1,16 @@
+{
+  "name": "BER LIN",
+  "category": "earrings",
+  "handle": "ber-lin",
+  "price": 69,
+  "sku": "WB-E-BERLIN",
+  "order": 1,
+  "featured": false,
+  "published": true,
+  "render": "/src/assets/products/earrings-ber-lin.jpg",
+  "images": [
+    "/src/assets/products/earrings-ber-lin-model.jpg",
+    "/src/assets/products/earrings-ber-lin-model-2.jpg"
+  ],
+  "editorial": []
+}

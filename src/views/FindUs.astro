@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Locations from '../components/Locations.astro';
+import { copy, href, t, type Lang } from '../lib/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = copy(lang);
+---
+<Base lang={lang} path="/find-us/" title={t(lang, 'findus.title')} description={t(lang, 'meta.findUs')}>
+  <section class="page-head" style="padding-bottom:48px">
+    <h1 class="headline">{c.findus_headline}</h1>
+    <div class="accent-bar" aria-hidden="true"></div>
+    <p class="subline">{c.findus_intro}</p>
+  </section>
+
+  <section class="section--tight" style="padding-top:0;padding-bottom:80px">
+    <Locations lang={lang} />
+  </section>
+
+  <section class="section section--grey">
+    <div class="split-cta">
+      <div>
+        <h2 class="headline">{c.direct_text}</h2>
+      </div>
+      <div class="actions">
+        <a class="btn" href={href(lang, '/contact/?type=purchase')}>{t(lang, 'cta.enquire')}</a>
+        <a class="link-arrow" href={href(lang, '/partners/')}>{t(lang, 'cta.becomeStockist')}</a>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" data-track-view set:html={JSON.stringify({ name: 'view_find_us', params: {} })} />
+</Base>

@@ -1,0 +1,12 @@
+{
+  "title": "Example Design Market",
+  "type": "market",
+  "startDate": "2027-03-13",
+  "endDate": "2027-03-14",
+  "venue": "Example Venue",
+  "address": "Example Street 1, 12345 Berlin",
+  "hours_en": "Sat & Sun 11:00–18:00",
+  "hours_de": "Sa & So 11:00–18:00",
+  "link": "",
+  "published": false
+}

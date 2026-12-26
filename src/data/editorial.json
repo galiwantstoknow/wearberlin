@@ -1,0 +1,32 @@
+{
+  "hero1": {
+    "image": "/src/assets/editorial/01-asya-rings.jpg",
+    "focusDesktop": "50% 40%", "focusMobile": "55% 40%",
+    "alt_en": "Asya wearing WEAR BERLIN rings at a Berlin market stall",
+    "alt_de": "Asya trägt WEAR BERLIN Ringe an einem Berliner Marktstand"
+  },
+  "hero2": {
+    "image": "/src/assets/editorial/02-hero-portrait.jpg",
+    "focusDesktop": "50% 40%", "focusMobile": "50% 40%",
+    "alt_en": "Close-up portrait with KAT earring and BER LIN rings",
+    "alt_de": "Nahaufnahme mit KAT Ohrring und BER LIN Ringen"
+  },
+  "feature": {
+    "image": "/src/assets/editorial/03-doner-still-life.jpg",
+    "focusDesktop": "50% 50%", "focusMobile": "50% 50%",
+    "alt_en": "DO NER rings in a döner still life",
+    "alt_de": "DO NER Ringe in einem Döner-Stillleben"
+  },
+  "details1": {
+    "image": "/src/assets/editorial/05-asya-earrings.jpg",
+    "focusDesktop": "50% 40%", "focusMobile": "45% 40%",
+    "alt_en": "Asya wearing DO NER earrings",
+    "alt_de": "Asya trägt DO NER Ohrringe"
+  },
+  "details2": {
+    "image": "/src/assets/editorial/06-do-ner-hands.jpg",
+    "focusDesktop": "50% 50%", "focusMobile": "50% 50%",
+    "alt_en": "Hand wearing DO NER rings",
+    "alt_de": "Hand mit DO NER Ringen"
+  }
+}

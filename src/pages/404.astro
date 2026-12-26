@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { href, t } from '../lib/site';
+---
+<Base lang="en" path="/404/" title={t('en', 'notFound.title')} noindex>
+  <section class="text-page">
+    <h1 class="headline">{t('en', 'notFound.title')}</h1>
+    <p>{t('en', 'notFound.body')} / {t('de', 'notFound.body')}</p>
+    <p class="actions"><a class="link-arrow" href={href('en', '/collection/')}>{t('en', 'cta.exploreCollection')}</a><a class="link-arrow" href={href('en', '/')}>WEAR BERLIN</a></p>
+  </section>
+</Base>

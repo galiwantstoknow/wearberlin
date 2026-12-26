@@ -1,0 +1,18 @@
+---
+/* Information & legal pages, written in Markdown in src/content/legal/<lang>/ */
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../lib/site';
+
+interface Props { lang: Lang; doc: 'impressum' | 'privacy' | 'shipping' | 'withdrawal' }
+const { lang, doc } = Astro.props;
+const entry = (await getEntry('legal', `${lang}/${doc}`)) ?? (await getEntry('legal', `en/${doc}`));
+if (!entry) throw new Error(`Missing legal page: ${lang}/${doc}`);
+const { Content } = await render(entry);
+---
+<Base lang={lang} path={`/${doc}/`} title={entry.data.title} description={entry.data.description}>
+  <article class="text-page prose">
+    <h1 class="headline">{entry.data.title}</h1>
+    <Content />
+  </article>
+</Base>

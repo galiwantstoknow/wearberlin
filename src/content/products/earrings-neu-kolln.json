@@ -1,0 +1,16 @@
+{
+  "name": "NEU KOLLN",
+  "category": "earrings",
+  "handle": "neu-kolln",
+  "price": 69,
+  "sku": "WB-E-NEUKOLLN",
+  "order": 3,
+  "featured": true,
+  "published": true,
+  "render": "/src/assets/products/earrings-neu-kolln.jpg",
+  "images": [
+    "/src/assets/products/earrings-neu-kolln-model.jpg",
+    "/src/assets/products/earrings-neu-kolln-model-2.jpg"
+  ],
+  "editorial": []
+}

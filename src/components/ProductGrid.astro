@@ -1,0 +1,15 @@
+---
+import ProductCard from './ProductCard.astro';
+import type { Lang, Product } from '../lib/site';
+
+interface Props {
+  products: Product[];
+  lang: Lang;
+  showCategory?: boolean;
+  columns?: 3 | 4;
+}
+const { products, lang, showCategory = false, columns = 3 } = Astro.props;
+---
+<div class:list={['grid', { 'grid--4': columns === 4 }]}>
+  {products.map(p => <ProductCard product={p} lang={lang} showCategory={showCategory} />)}
+</div>

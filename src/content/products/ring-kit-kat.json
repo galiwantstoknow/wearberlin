@@ -1,0 +1,15 @@
+{
+  "name": "KIT KAT",
+  "category": "rings",
+  "handle": "kit-kat",
+  "price": 79,
+  "sku": "WB-R-KITKAT",
+  "order": 5,
+  "featured": false,
+  "published": true,
+  "render": "/src/assets/products/ring-kit-kat.jpg",
+  "images": [
+    "/src/assets/products/ring-kit-kat-model.jpg"
+  ],
+  "editorial": []
+}

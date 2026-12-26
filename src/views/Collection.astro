@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import { copy, getProducts, href, t, type Lang } from '../lib/site';
+
+interface Props { lang: Lang; category?: 'rings' | 'earrings' }
+const { lang, category } = Astro.props;
+const products = await getProducts(category);
+const title = t(lang, category ? `cat.${category}` : 'cat.all');
+const path = category ? `/${category}/` : '/collection/';
+const filters = [
+  { path: '/collection/', label: t(lang, 'cat.allShort') },
+  { path: '/rings/', label: t(lang, 'cat.rings') },
+  { path: '/earrings/', label: t(lang, 'cat.earrings') }
+];
+---
+<Base lang={lang} path={path} title={title} description={t(lang, 'meta.collection')}>
+  <section class="page-head">
+    <h1 class="headline">{title}</h1>
+    <p class="subline muted">{copy(lang).home_collection_title}</p>
+  </section>
+  <nav class="filters" aria-label={t(lang, 'cat.all')}>
+    {filters.map(f => <a href={href(lang, f.path)} aria-current={f.path === path ? 'page' : undefined}>{f.label}</a>)}
+  </nav>
+  <section class="section--tight" style="padding-top:0;padding-bottom:96px">
+    <ProductGrid products={products} lang={lang} showCategory={!category} />
+  </section>
+</Base>

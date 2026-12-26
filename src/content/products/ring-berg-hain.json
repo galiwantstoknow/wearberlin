@@ -1,0 +1,15 @@
+{
+  "name": "BERG HAIN",
+  "category": "rings",
+  "handle": "berg-hain",
+  "price": 79,
+  "sku": "WB-R-BERGHAIN",
+  "order": 4,
+  "featured": true,
+  "published": true,
+  "render": "/src/assets/products/ring-berg-hain.jpg",
+  "images": [
+    "/src/assets/products/ring-berg-hain-model.jpg"
+  ],
+  "editorial": []
+}

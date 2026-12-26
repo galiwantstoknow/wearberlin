@@ -1,0 +1,15 @@
+{
+  "name": "NEU KOLLN",
+  "category": "rings",
+  "handle": "neu-kolln",
+  "price": 79,
+  "sku": "WB-R-NEUKOLLN",
+  "order": 3,
+  "featured": false,
+  "published": true,
+  "render": "/src/assets/products/ring-neu-kolln.jpg",
+  "images": [
+    "/src/assets/products/ring-neu-kolln-model.jpg"
+  ],
+  "editorial": []
+}

@@ -1,0 +1,114 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import { catLabel, copy, getProducts, href, img, price, productPath, site, specs, t, type Lang, type Product } from '../lib/site';
+
+interface Props { lang: Lang; product: Product }
+const { lang, product: p } = Astro.props;
+const d = p.data;
+const label = `${d.name} ${catLabel(lang, p)}`;
+const spec = specs(lang, p);
+const path = productPath(p);
+
+const gallery = [
+  ...(d.render ? [{ src: img(d.render), render: true, editorial: false }] : []),
+  ...d.images.map(s => ({ src: img(s), render: false, editorial: false })),
+  ...d.editorial.map(s => ({ src: img(s), render: false, editorial: true }))
+];
+
+// Related: the same name in the other form, then the rest of this category
+const all = await getProducts();
+const twin = all.find(o => o.data.name === d.name && o.id !== p.id);
+const rest = all.filter(o => o.data.category === d.category && o.id !== p.id);
+const related = [twin, ...rest].filter((x): x is Product => !!x).slice(0, 3);
+
+const description = `${label} by WEAR BERLIN. ${spec.map(s => `${s.label}: ${s.value}`).join('. ')}.`;
+const trackItem = { item_id: d.sku, item_name: d.name, item_category: d.category, price: d.price };
+
+const ldImages = await Promise.all(gallery.slice(0, 3).map(g => getImage({ src: g.src, width: 1200, format: 'jpg' })));
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: label,
+  sku: d.sku,
+  brand: { '@type': 'Brand', name: 'WEAR BERLIN' },
+  image: ldImages.map(i => new URL(i.src, Astro.site).href),
+  description,
+  material: spec[0]?.value,
+  offers: {
+    '@type': 'Offer',
+    price: d.price.toFixed(2),
+    priceCurrency: site.currency,
+    url: new URL(href(lang, path), Astro.site).href
+  }
+};
+---
+<Base lang={lang} path={path} title={label} description={description} image={gallery[0]?.src} jsonLd={jsonLd}>
+  <div class="product">
+    <div class="gallery" aria-label={t(lang, 'product.images')}>
+      {gallery.map((g, i) => (
+        <figure class:list={['gallery__item', { 'gallery__item--editorial': g.editorial }]}>
+          <Picture
+            src={g.src}
+            alt={i === 0 ? label : `${label} ${i + 1}`}
+            class={g.render ? 'is-render' : undefined}
+            widths={[640, 960, 1280, 1600]}
+            sizes="(max-width: 900px) 100vw, 58vw"
+            formats={['webp']}
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : 'auto'}
+          />
+        </figure>
+      ))}
+    </div>
+
+    <div class="product__info">
+      <p class="product__cat eyebrow">{catLabel(lang, p)}</p>
+      <h1 class="product__name">{d.name}</h1>
+      <p class="product__price">{price(lang, d.price)}</p>
+      <p class="product__tax">{t(lang, 'product.taxNote')}</p>
+
+      <dl class="specs">
+        {spec.map(s => <><dt>{s.label}</dt><dd>{s.value}</dd></>)}
+      </dl>
+
+      <div class="buy-row">
+        <a class="btn" href={href(lang, `/contact/?type=purchase&product=${p.id}`)}
+           data-track="enquire_click" data-track-params={JSON.stringify(trackItem)}>{t(lang, 'cta.enquire')}</a>
+        <a class="btn btn--ghost" href={href(lang, '/find-us/')}
+           data-track="find_in_store_click" data-track-params={JSON.stringify(trackItem)}>{t(lang, 'cta.findInStore')}</a>
+      </div>
+      <p class="product__direct">
+        {copy(lang).direct_text} <a href={href(lang, '/shipping/')}>{t(lang, 'legal.shipping')}</a>
+      </p>
+
+      <div class="accordion">
+        <details>
+          <summary>{t(lang, 'product.buying')}</summary>
+          <div class="accordion__body"><p>{t(lang, 'product.buyingText')}</p></div>
+        </details>
+        <details>
+          <summary>{t(lang, 'product.safety')}</summary>
+          <div class="accordion__body">
+            <dl>
+              <dt>{t(lang, 'product.manufacturer')}</dt><dd>{t(lang, 'product.tbc')}</dd>
+              <dt>{t(lang, 'product.safetyInfo')}</dt><dd>{t(lang, 'product.tbc')}</dd>
+              <dt>{t(lang, 'product.sku')}</dt><dd>{d.sku}</dd>
+            </dl>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="related-title">
+    <div class="section-head"><h2 class="section-label" id="related-title">{t(lang, 'product.related')}</h2></div>
+    <ProductGrid products={related} lang={lang} showCategory />
+  </section>
+
+  <script type="application/json" data-track-view set:html={JSON.stringify({
+    name: 'view_item',
+    params: { currency: site.currency, value: d.price, items: [trackItem] }
+  })} />
+</Base>

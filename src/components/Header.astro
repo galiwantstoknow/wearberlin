@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo/wear-berlin-logo.png';
+import { href, t, type Lang } from '../lib/site';
+
+interface Props { lang: Lang; path: string }
+const { lang, path } = Astro.props;
+
+const left = [
+  { path: '/collection/', label: t(lang, 'nav.collection') },
+  { path: '/rings/', label: t(lang, 'nav.rings') },
+  { path: '/earrings/', label: t(lang, 'nav.earrings') }
+];
+const right = [
+  { path: '/find-us/', label: t(lang, 'nav.findUs') },
+  { path: '/about/', label: t(lang, 'nav.about') }
+];
+// A product page highlights its category
+const isCurrent = (p: string) => (path === p || (p !== '/collection/' && path.startsWith(p))) ? 'page' : undefined;
+---
+<a class="skip-link" href="#main">{t(lang, 'nav.skip')}</a>
+<header class="header">
+  <div class="header__inner">
+    <div>
+      <nav class="nav" aria-label={t(lang, 'nav.main')}>
+        {left.map(l => <a href={href(lang, l.path)} aria-current={isCurrent(l.path)}>{l.label}</a>)}
+      </nav>
+      <button class="menu-toggle icon-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label={t(lang, 'nav.menu')} data-label-open={t(lang, 'nav.menu')} data-label-close={t(lang, 'nav.close')}>
+        <svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+    <a class="header__logo" href={href(lang, '/')}>
+      <Image src={logo} alt="WEAR BERLIN" widths={[300, 600]} sizes="216px" loading="eager" />
+    </a>
+    <div>
+      <nav class="nav nav--right" aria-label={t(lang, 'nav.main')}>
+        {right.map(l => <a href={href(lang, l.path)} aria-current={isCurrent(l.path)}>{l.label}</a>)}
+      </nav>
+    </div>
+  </div>
+</header>
+<nav class="mobile-menu" id="mobile-menu" aria-label={t(lang, 'nav.main')}>
+  {[...left, ...right].map(l => <a href={href(lang, l.path)} aria-current={isCurrent(l.path)}>{l.label}</a>)}
+  <a href={href(lang, '/contact/')} aria-current={isCurrent('/contact/')}>{t(lang, 'footer.contact')}</a>
+</nav>

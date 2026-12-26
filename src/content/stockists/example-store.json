@@ -1,0 +1,13 @@
+{
+  "name": "Example Store",
+  "neighbourhood": "Neukölln",
+  "address": "Example Street 1, 12345 Berlin",
+  "hours_en": "Tue–Sat 12:00–19:00",
+  "hours_de": "Di–Sa 12:00–19:00",
+  "photo": "",
+  "website": "",
+  "instagram": "",
+  "mapsUrl": "",
+  "order": 1,
+  "published": false
+}

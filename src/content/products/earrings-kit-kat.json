@@ -1,0 +1,18 @@
+{
+  "name": "KIT KAT",
+  "category": "earrings",
+  "handle": "kit-kat",
+  "price": 69,
+  "sku": "WB-E-KITKAT",
+  "order": 5,
+  "featured": true,
+  "published": true,
+  "render": "/src/assets/products/earrings-kit-kat.jpg",
+  "images": [
+    "/src/assets/products/earrings-kit-kat-model.jpg",
+    "/src/assets/products/earrings-kit-kat-model-2.jpg"
+  ],
+  "editorial": [
+    "/src/assets/editorial/02-hero-portrait.jpg"
+  ]
+}

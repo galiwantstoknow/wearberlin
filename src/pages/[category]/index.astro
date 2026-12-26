@@ -1,0 +1,9 @@
+---
+import View from '../../views/Collection.astro';
+
+export function getStaticPaths() {
+  return [{ params: { category: 'rings' } }, { params: { category: 'earrings' } }];
+}
+const { category } = Astro.params as { category: 'rings' | 'earrings' };
+---
+<View lang="en" category={category} />

@@ -1,0 +1,17 @@
+{
+  "name": "BER LIN",
+  "category": "rings",
+  "handle": "ber-lin",
+  "price": 79,
+  "sku": "WB-R-BERLIN",
+  "order": 1,
+  "featured": false,
+  "published": true,
+  "render": "/src/assets/products/ring-ber-lin.jpg",
+  "images": [
+    "/src/assets/products/ring-ber-lin-model.jpg"
+  ],
+  "editorial": [
+    "/src/assets/editorial/02-hero-portrait.jpg"
+  ]
+}

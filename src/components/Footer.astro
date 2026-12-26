@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo/wear-berlin-logo.png';
+import { href, site, t, type Lang } from '../lib/site';
+
+interface Props { lang: Lang; path: string }
+const { lang, path } = Astro.props;
+const year = new Date().getFullYear();
+const ig = site.instagram ? `https://www.instagram.com/${site.instagram}/` : '';
+---
+<footer class="footer">
+  <div class="footer__cols">
+    <div>
+      <h2>{t(lang, 'footer.collection')}</h2>
+      <ul>
+        <li><a href={href(lang, '/collection/')}>{t(lang, 'footer.allJewellery')}</a></li>
+        <li><a href={href(lang, '/rings/')}>{t(lang, 'nav.rings')}</a></li>
+        <li><a href={href(lang, '/earrings/')}>{t(lang, 'nav.earrings')}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>{t(lang, 'footer.information')}</h2>
+      <ul>
+        <li><a href={href(lang, '/about/')}>{t(lang, 'nav.about')}</a></li>
+        <li><a href={href(lang, '/find-us/')}>{t(lang, 'nav.findUs')}</a></li>
+        <li><a href={href(lang, '/shipping/')}>{t(lang, 'legal.shipping')}</a></li>
+        <li><a href={href(lang, '/impressum/')}>{t(lang, 'legal.impressum')}</a></li>
+        <li><a href={href(lang, '/privacy/')}>{t(lang, 'legal.privacy')}</a></li>
+        <li><a href={href(lang, '/cookies/')}>{t(lang, 'legal.cookies')}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>{t(lang, 'footer.contact')}</h2>
+      <ul>
+        <li><a href={href(lang, '/contact/')}>{t(lang, 'footer.general')}</a></li>
+        <li><a href={href(lang, '/contact/?type=purchase')}>{t(lang, 'footer.purchase')}</a></li>
+        <li><a href={href(lang, '/partners/')}>{t(lang, 'footer.partners')}</a></li>
+        {ig && <li><a href={ig} target="_blank" rel="noopener">Instagram</a></li>}
+      </ul>
+    </div>
+    <div>
+      <a class="footer__logo" href={href(lang, '/')}>
+        <Image src={logo} alt="WEAR BERLIN" widths={[300]} sizes="141px" loading="lazy" />
+      </a>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© {year} WEAR BERLIN. {t(lang, 'footer.rights')}</span>
+    <div class="lang-switch" role="group" aria-label={t(lang, 'footer.language')}>
+      <a href={href('en', path)} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+      <a href={href('de', path)} hreflang="de" lang="de" aria-current={lang === 'de' ? 'true' : undefined}>DE</a>
+    </div>
+  </div>
+</footer>

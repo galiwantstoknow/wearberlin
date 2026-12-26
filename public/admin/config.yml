@@ -1,0 +1,537 @@
+# ============================================================================
+# WEAR BERLIN — content editor (Sveltia CMS) at wearberlin.com/admin/
+# Every save becomes a commit in the GitHub repository, and Cloudflare Pages
+# rebuilds the site automatically (about 1–2 minutes). See docs/CMS.md.
+# ============================================================================
+
+backend:
+  name: github
+  repo: YOUR-GITHUB-ACCOUNT/wear-berlin   # ← change to the real repository
+  branch: main
+  # Optional "Sign in with GitHub" button: deploy the free sveltia-cms-auth
+  # Cloudflare Worker and put its URL here (docs/CMS.md). Without it, sign in
+  # with a GitHub personal access token.
+  # base_url: https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev
+
+site_url: https://wearberlin.com
+display_url: https://wearberlin.com
+media_folder: src/assets/uploads
+public_folder: /src/assets/uploads
+
+i18n:
+  structure: multiple_folders
+  locales:
+    - en
+    - de
+  default_locale: en
+
+collections:
+  - name: products
+    label: Products
+    label_singular: Product
+    folder: src/content/products
+    format: json
+    extension: json
+    create: true
+    delete: true
+    identifier_field: name
+    slug: "{{fields.category}}-{{fields.handle}}"
+    summary: "{{name}} · {{category}} · €{{price}}"
+    sortable_fields:
+      - order
+      - name
+      - category
+    media_folder: /src/assets/products
+    public_folder: /src/assets/products
+    fields:
+      - name: name
+        label: Product name (exactly as on the piece, e.g. DO NER)
+        widget: string
+      - name: category
+        label: Category
+        widget: select
+        options:
+          - label: Rings
+            value: rings
+          - label: Earrings
+            value: earrings
+      - name: handle
+        label: Web address name (lower case, dashes, e.g. do-ner → /rings/do-ner/)
+        widget: string
+        pattern:
+          - ^[a-z0-9-]+$
+          - Lower-case letters, numbers and dashes only
+      - name: price
+        label: Retail price (€)
+        widget: number
+        value_type: float
+        min: 0
+      - name: sku
+        label: Product ID / SKU (e.g. WB-R-DONER)
+        widget: string
+      - name: order
+        label: Order within category (1 = first)
+        widget: number
+        value_type: int
+        default: 99
+      - name: featured
+        label: Show in Featured Collection on the homepage (up to 4)
+        widget: boolean
+        default: false
+      - name: published
+        label: Visible on the website
+        widget: boolean
+        default: true
+      - name: render
+        label: Product render (on light grey, square)
+        widget: image
+        required: false
+      - name: images
+        label: On-model photos (the first one appears on hover)
+        widget: list
+        field:
+          name: image
+          label: Photo
+          widget: image
+        required: false
+      - name: editorial
+        label: Editorial / campaign photos (optional)
+        widget: list
+        field:
+          name: image
+          label: Photo
+          widget: image
+        required: false
+  - name: stockists
+    label: Find Us — Stores
+    label_singular: Store
+    folder: src/content/stockists
+    format: json
+    extension: json
+    create: true
+    delete: true
+    identifier_field: name
+    slug: "{{slug}}"
+    summary: "{{name}} · {{neighbourhood}}"
+    sortable_fields:
+      - order
+      - name
+    fields:
+      - name: name
+        label: Store name
+        widget: string
+      - name: neighbourhood
+        label: Neighbourhood (e.g. Neukölln)
+        widget: string
+        required: false
+      - name: address
+        label: Address (street, postcode Berlin)
+        widget: string
+      - name: hours_en
+        label: Opening hours — English (one line per day range)
+        widget: text
+        required: false
+      - name: hours_de
+        label: Opening hours — German
+        widget: text
+        required: false
+      - name: photo
+        label: Store photo
+        widget: image
+        required: false
+      - name: website
+        label: Website (full link, https://…)
+        widget: string
+        required: false
+      - name: instagram
+        label: Instagram handle (without @)
+        widget: string
+        required: false
+      - name: mapsUrl
+        label: Google Maps link (optional — otherwise made from the address)
+        widget: string
+        required: false
+      - name: order
+        label: Order (1 = first)
+        widget: number
+        value_type: int
+        default: 99
+      - name: published
+        label: Visible on the website
+        widget: boolean
+        default: true
+  - name: events
+    label: Find Us — Markets & pop-ups
+    label_singular: Event
+    folder: src/content/events
+    format: json
+    extension: json
+    create: true
+    delete: true
+    identifier_field: title
+    slug: "{{fields.startDate}}-{{slug}}"
+    summary: "{{startDate}} · {{title}}"
+    sortable_fields:
+      - startDate
+      - title
+    fields:
+      - name: title
+        label: Event name
+        widget: string
+      - name: type
+        label: Type
+        widget: select
+        options:
+          - label: Design market
+            value: market
+          - label: Pop-up
+            value: popup
+        default: market
+      - name: startDate
+        label: First day
+        widget: datetime
+        format: YYYY-MM-DD
+        time_format: false
+      - name: endDate
+        label: Last day (leave empty for one-day events)
+        widget: datetime
+        format: YYYY-MM-DD
+        time_format: false
+        required: false
+      - name: venue
+        label: Venue
+        widget: string
+        required: false
+      - name: address
+        label: Address
+        widget: string
+        required: false
+      - name: hours_en
+        label: Opening hours — English
+        widget: text
+        required: false
+      - name: hours_de
+        label: Opening hours — German
+        widget: text
+        required: false
+      - name: link
+        label: Event website (optional)
+        widget: string
+        required: false
+      - name: published
+        label: Visible on the website
+        widget: boolean
+        default: true
+  - name: legal
+    label: Information & legal pages
+    label_singular: Page
+    folder: src/content/legal
+    format: frontmatter
+    extension: md
+    create: false
+    delete: false
+    i18n: true
+    identifier_field: title
+    fields:
+      - name: title
+        label: Page title
+        widget: string
+        i18n: true
+      - name: description
+        label: Search engine description
+        widget: string
+        required: false
+        i18n: true
+      - name: body
+        label: Text
+        widget: markdown
+        i18n: true
+  - name: site
+    label: Site settings & texts
+    files:
+      - name: editorial
+        label: Editorial images (homepage & About)
+        file: src/data/editorial.json
+        format: json
+        media_folder: /src/assets/editorial
+        public_folder: /src/assets/editorial
+        fields:
+          - name: hero1
+            label: Hero image — left
+            widget: object
+            fields:
+              - name: image
+                label: Image
+                widget: image
+              - name: focusDesktop
+                label: Crop focus desktop (e.g. 50% 40% — lower 2nd number = show more of the top)
+                widget: string
+                default: 50% 50%
+              - name: focusMobile
+                label: Crop focus mobile
+                widget: string
+                default: 50% 50%
+              - name: alt_en
+                label: Image description — English (for accessibility & Google)
+                widget: string
+              - name: alt_de
+                label: Image description — German
+                widget: string
+          - name: hero2
+            label: Hero image — right
+            widget: object
+            fields:
+              - name: image
+                label: Image
+                widget: image
+              - name: focusDesktop
+                label: Crop focus desktop (e.g. 50% 40% — lower 2nd number = show more of the top)
+                widget: string
+                default: 50% 50%
+              - name: focusMobile
+                label: Crop focus mobile
+                widget: string
+                default: 50% 50%
+              - name: alt_en
+                label: Image description — English (for accessibility & Google)
+                widget: string
+              - name: alt_de
+                label: Image description — German
+                widget: string
+          - name: feature
+            label: Wide campaign image
+            widget: object
+            fields:
+              - name: image
+                label: Image
+                widget: image
+              - name: focusDesktop
+                label: Crop focus desktop (e.g. 50% 40% — lower 2nd number = show more of the top)
+                widget: string
+                default: 50% 50%
+              - name: focusMobile
+                label: Crop focus mobile
+                widget: string
+                default: 50% 50%
+              - name: alt_en
+                label: Image description — English (for accessibility & Google)
+                widget: string
+              - name: alt_de
+                label: Image description — German
+                widget: string
+          - name: details1
+            label: Campaign pair — left
+            widget: object
+            fields:
+              - name: image
+                label: Image
+                widget: image
+              - name: focusDesktop
+                label: Crop focus desktop (e.g. 50% 40% — lower 2nd number = show more of the top)
+                widget: string
+                default: 50% 50%
+              - name: focusMobile
+                label: Crop focus mobile
+                widget: string
+                default: 50% 50%
+              - name: alt_en
+                label: Image description — English (for accessibility & Google)
+                widget: string
+              - name: alt_de
+                label: Image description — German
+                widget: string
+          - name: details2
+            label: Campaign pair — right
+            widget: object
+            fields:
+              - name: image
+                label: Image
+                widget: image
+              - name: focusDesktop
+                label: Crop focus desktop (e.g. 50% 40% — lower 2nd number = show more of the top)
+                widget: string
+                default: 50% 50%
+              - name: focusMobile
+                label: Crop focus mobile
+                widget: string
+                default: 50% 50%
+              - name: alt_en
+                label: Image description — English (for accessibility & Google)
+                widget: string
+              - name: alt_de
+                label: Image description — German
+                widget: string
+      - name: copy
+        label: Page texts
+        file: src/data/copy.json
+        format: json
+        fields:
+          - name: en
+            label: English
+            widget: object
+            fields:
+              - name: home_headline
+                label: Homepage headline
+                widget: string
+              - name: home_collection_title
+                label: Collection name
+                widget: string
+              - name: statement
+                label: Brand statement
+                widget: text
+              - name: findus_headline
+                label: Find Us headline
+                widget: string
+              - name: findus_intro
+                label: Find Us introduction
+                widget: text
+              - name: findus_soon
+                label: Find Us — shown while no stores or events are listed
+                widget: text
+              - name: direct_text
+                label: Direct purchase line (Not in Berlin?…)
+                widget: text
+              - name: about_headline
+                label: About headline
+                widget: string
+              - name: about_sub
+                label: About subline
+                widget: string
+              - name: about_body1
+                label: About paragraph 1
+                widget: text
+              - name: about_body2
+                label: About paragraph 2
+                widget: text
+              - name: about_split_title
+                label: About block 1 title
+                widget: string
+              - name: about_split
+                label: About block 1 text
+                widget: text
+              - name: about_personal_title
+                label: About block 2 title
+                widget: string
+              - name: about_personal
+                label: About block 2 text
+                widget: text
+              - name: partners_title
+                label: Retail partnerships headline
+                widget: string
+              - name: partners_text
+                label: Retail partnerships text
+                widget: text
+              - name: partners_contact
+                label: Retail partnerships contact line
+                widget: string
+          - name: de
+            label: German
+            widget: object
+            fields:
+              - name: home_headline
+                label: Homepage headline
+                widget: string
+              - name: home_collection_title
+                label: Collection name
+                widget: string
+              - name: statement
+                label: Brand statement
+                widget: text
+              - name: findus_headline
+                label: Find Us headline
+                widget: string
+              - name: findus_intro
+                label: Find Us introduction
+                widget: text
+              - name: findus_soon
+                label: Find Us — shown while no stores or events are listed
+                widget: text
+              - name: direct_text
+                label: Direct purchase line (Not in Berlin?…)
+                widget: text
+              - name: about_headline
+                label: About headline
+                widget: string
+              - name: about_sub
+                label: About subline
+                widget: string
+              - name: about_body1
+                label: About paragraph 1
+                widget: text
+              - name: about_body2
+                label: About paragraph 2
+                widget: text
+              - name: about_split_title
+                label: About block 1 title
+                widget: string
+              - name: about_split
+                label: About block 1 text
+                widget: text
+              - name: about_personal_title
+                label: About block 2 title
+                widget: string
+              - name: about_personal
+                label: About block 2 text
+                widget: text
+              - name: partners_title
+                label: Retail partnerships headline
+                widget: string
+              - name: partners_text
+                label: Retail partnerships text
+                widget: text
+              - name: partners_contact
+                label: Retail partnerships contact line
+                widget: string
+      - name: specs
+        label: Product specifications
+        file: src/data/specs.json
+        format: json
+        fields:
+          - name: rings
+            label: Rings
+            widget: list
+            fields:
+              - name: label_en
+                label: Label — English
+                widget: string
+              - name: label_de
+                label: Label — German
+                widget: string
+              - name: value_en
+                label: Value — English
+                widget: string
+              - name: value_de
+                label: Value — German
+                widget: string
+          - name: earrings
+            label: Earrings
+            widget: list
+            fields:
+              - name: label_en
+                label: Label — English
+                widget: string
+              - name: label_de
+                label: Label — German
+                widget: string
+              - name: value_en
+                label: Value — English
+                widget: string
+              - name: value_de
+                label: Value — German
+                widget: string
+      - name: settings
+        label: Contact & social
+        file: src/data/settings.json
+        format: json
+        fields:
+          - name: email
+            label: Contact email
+            widget: string
+          - name: instagram
+            label: Instagram handle (without @) — shows Instagram links when filled in
+            widget: string
+            required: false
+          - name: currency
+            label: Currency
+            widget: hidden
+            default: EUR

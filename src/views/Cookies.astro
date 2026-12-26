@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { href, t, type Lang } from '../lib/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Base lang={lang} path="/cookies/" title={t(lang, 'cookies.title')} noindex>
+  <section class="text-page">
+    <h1 class="headline">{t(lang, 'cookies.title')}</h1>
+    <p>{t(lang, 'cookies.body')} <a class="text-link" href={href(lang, '/privacy/')}>{t(lang, 'legal.privacy')}</a></p>
+    <form id="cookie-form">
+      <div class="toggle-row">
+        <div>
+          <h2>{t(lang, 'cookies.necessary')}</h2>
+          <p>{t(lang, 'cookies.necessaryText')}</p>
+        </div>
+        <input type="checkbox" checked disabled aria-label={t(lang, 'cookies.necessary')}>
+      </div>
+      <div class="toggle-row">
+        <div>
+          <h2><label for="consent-analytics">{t(lang, 'cookies.analytics')}</label></h2>
+          <p>{t(lang, 'cookies.analyticsText')}</p>
+        </div>
+        <input type="checkbox" id="consent-analytics">
+      </div>
+      <p style="margin-top:28px"><button type="submit" class="btn">{t(lang, 'cookies.save')}</button></p>
+      <p id="cookie-status" class="form-status" role="status" aria-live="polite" data-saved={t(lang, 'cookies.saved')}></p>
+    </form>
+  </section>
+</Base>

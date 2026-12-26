@@ -1,0 +1,15 @@
+---
+/* Shown by main.ts only when analytics is configured and no choice has been made. */
+import { href, t, type Lang } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<section class="cookie-banner" aria-labelledby="cookie-banner-title" hidden>
+  <h2 id="cookie-banner-title" class="eyebrow">{t(lang, 'cookies.bannerTitle')}</h2>
+  <p>{t(lang, 'cookies.bannerText')}</p>
+  <div class="cookie-banner__actions">
+    <button type="button" class="btn btn--ghost" data-consent="reject">{t(lang, 'cookies.reject')}</button>
+    <button type="button" class="btn btn--ghost" data-consent="accept">{t(lang, 'cookies.accept')}</button>
+    <a class="link-arrow" href={href(lang, '/cookies/')}>{t(lang, 'cookies.manage')}</a>
+  </div>
+</section>

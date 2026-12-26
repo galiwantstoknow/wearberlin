@@ -1,0 +1,12 @@
+{
+  "rings": [
+    { "label_en": "Material", "label_de": "Material", "value_en": "Polished silver-plated brass", "value_de": "Poliertes, versilbertes Messing" },
+    { "label_en": "Size", "label_de": "Größe", "value_en": "EU 54, adjustable", "value_de": "EU 54, verstellbar" },
+    { "label_en": "Sold as", "label_de": "Lieferumfang", "value_en": "Set of two rings", "value_de": "Set aus zwei Ringen" }
+  ],
+  "earrings": [
+    { "label_en": "Material", "label_de": "Material", "value_en": "Polished silver-plated brass", "value_de": "Poliertes, versilbertes Messing" },
+    { "label_en": "Letter height", "label_de": "Buchstabenhöhe", "value_en": "20–25 mm", "value_de": "20–25 mm" },
+    { "label_en": "Sold as", "label_de": "Lieferumfang", "value_en": "Pair", "value_de": "Paar" }
+  ]
+}

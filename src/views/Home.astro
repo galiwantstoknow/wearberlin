@@ -1,0 +1,98 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import EditorialImage from '../components/EditorialImage.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import Locations from '../components/Locations.astro';
+import { copy, getProducts, href, img, site, t, type Lang } from '../lib/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = copy(lang);
+const all = await getProducts();
+const featured = all.filter(p => p.data.featured).slice(0, 4);
+
+// Category tiles use the first on-model photo of the first product in each category
+const tile = (cat: 'rings' | 'earrings') => {
+  const p = all.find(p => p.data.category === cat && p.data.images.length);
+  return p ? img(p.data.images[0]) : undefined;
+};
+const categories = [
+  { path: '/rings/', label: t(lang, 'cat.rings'), image: tile('rings') },
+  { path: '/earrings/', label: t(lang, 'cat.earrings'), image: tile('earrings') }
+];
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'WEAR BERLIN',
+  url: Astro.site!.href,
+  email: site.email,
+  sameAs: site.instagram ? [`https://www.instagram.com/${site.instagram}/`] : undefined
+};
+---
+<Base lang={lang} path="/" title="WEAR BERLIN" description={t(lang, 'meta.home')} jsonLd={org}>
+  <!-- 1 / Editorial hero -->
+  <section class="diptych" aria-label="WEAR BERLIN campaign">
+    <EditorialImage name="hero1" lang={lang} eager />
+    <EditorialImage name="hero2" lang={lang} eager />
+  </section>
+
+  <section class="intro">
+    <h1 class="headline">{c.home_headline}</h1>
+    <div class="actions" style="margin-top:0">
+      <a class="link-arrow" href={href(lang, '/collection/')}>{t(lang, 'cta.exploreCollection')}</a>
+      <a class="link-arrow" href={href(lang, '/find-us/')}>{t(lang, 'cta.findUs')}</a>
+    </div>
+  </section>
+
+  <!-- 2 / Featured collection -->
+  <section class="section--tight" aria-labelledby="featured-title" style="padding-top:0">
+    <div class="section-head">
+      <h2 class="section-label" id="featured-title">{c.home_collection_title}</h2>
+      <a class="link-arrow" href={href(lang, '/collection/')}>{t(lang, 'cta.viewAll')}</a>
+    </div>
+    <ProductGrid products={featured} lang={lang} showCategory columns={4} />
+  </section>
+
+  <!-- 3 / Brand statement -->
+  <section class="statement">
+    <h2 class="headline">{c.statement}</h2>
+    <div class="accent-bar" aria-hidden="true"></div>
+    <a class="link-arrow" href={href(lang, '/about/')}>{t(lang, 'cta.discover')}</a>
+  </section>
+
+  <!-- 4 / Rings and earrings -->
+  <section class="categories" aria-label={t(lang, 'cat.all')}>
+    {categories.map(cat => (
+      <a class="category" href={href(lang, cat.path)}>
+        {cat.image && <Picture src={cat.image} alt="" widths={[640, 960, 1280]} sizes="(max-width: 560px) 100vw, 50vw" formats={['webp']} loading="lazy" />}
+        <span class="category__label eyebrow">{cat.label}</span>
+      </a>
+    ))}
+  </section>
+
+  <!-- 5 / Editorial campaign -->
+  <section class="feature" style="margin-top:var(--gap)" aria-label="DO NER">
+    <EditorialImage name="feature" lang={lang} sizes="100vw" />
+  </section>
+  <section class="diptych" aria-label="WEAR BERLIN campaign">
+    <EditorialImage name="details1" lang={lang} />
+    <EditorialImage name="details2" lang={lang} />
+  </section>
+
+  <!-- 6 / Find Us -->
+  <section class="section" aria-labelledby="findus-title" style="padding-top:96px">
+    <div class="split-cta" style="margin-bottom:48px">
+      <div>
+        <h2 class="headline" id="findus-title">{c.findus_headline}</h2>
+        <div class="accent-bar" aria-hidden="true" style="margin-bottom:0"></div>
+      </div>
+      <div>
+        <p class="subline" style="margin:0 0 16px">{c.findus_intro}</p>
+        <a class="link-arrow" href={href(lang, '/find-us/')}>{t(lang, 'cta.findUs')}</a>
+      </div>
+    </div>
+    <Locations lang={lang} limit={3} headingLevel={3} />
+  </section>
+</Base>

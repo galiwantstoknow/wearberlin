@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import EditorialImage from '../components/EditorialImage.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { copy, site, t, type Lang } from '../lib/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = copy(lang);
+const contact = c.partners_contact.replace(site.email, `<a class="text-link" href="mailto:${site.email}">${site.email}</a>`);
+---
+<Base lang={lang} path="/partners/" title={t(lang, 'partners.title')} description={t(lang, 'meta.partners')}>
+  <section class="diptych" aria-label="WEAR BERLIN campaign">
+    <EditorialImage name="hero1" lang={lang} eager />
+    <EditorialImage name="details1" lang={lang} eager />
+  </section>
+  <div class="two-col">
+    <section>
+      <p class="eyebrow muted" style="margin:0 0 12px">{t(lang, 'partners.title')}</p>
+      <h1 class="headline">{c.partners_title}</h1>
+      <div class="accent-bar" aria-hidden="true"></div>
+      <p class="lead">{c.partners_text}</p>
+      <p class="lead" set:html={contact} />
+      <a class="btn" href="#stockist-form">{t(lang, 'cta.becomeStockist')}</a>
+    </section>
+    <section id="stockist-form" aria-labelledby="stockist-form-title">
+      <h2 class="eyebrow" id="stockist-form-title" style="margin:0 0 20px">{t(lang, 'partners.formTitle')}</h2>
+      <EnquiryForm lang={lang} kind="stockist" />
+    </section>
+  </div>
+</Base>

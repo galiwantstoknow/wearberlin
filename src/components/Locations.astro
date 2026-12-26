@@ -1,0 +1,93 @@
+---
+/* Stockist directory and market / pop-up listings (src/content/stockists, src/content/events). */
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { copy, href, img, site, t, type Lang } from '../lib/site';
+
+interface Props { lang: Lang; limit?: number; headingLevel?: 2 | 3 }
+const { lang, limit, headingLevel = 2 } = Astro.props;
+const H = `h${headingLevel}` as 'h2' | 'h3';
+
+const stores = (await getCollection('stockists', s => s.data.published))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, limit);
+
+const todayIso = new Date().toISOString().slice(0, 10);
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+const events = (await getCollection('events', e => e.data.published))
+  .filter(e => iso(e.data.endDate ?? e.data.startDate) >= todayIso)
+  .sort((a, b) => +a.data.startDate - +b.data.startDate)
+  .slice(0, limit);
+
+const locale = lang === 'de' ? 'de-DE' : 'en-GB';
+const fmt = (d: Date) => d.toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const dateRange = (s: Date, e?: Date) => (!e || iso(e) === iso(s) ? fmt(s) : `${fmt(s)} – ${fmt(e)}`);
+const directions = (name: string, address: string, custom?: string) =>
+  custom || `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${name}, ${address}`)}`;
+const ig = (handle?: string) => handle ? `https://www.instagram.com/${handle.replace(/^@/, '')}/` : '';
+const hasAny = stores.length > 0 || events.length > 0;
+---
+{!hasAny && (
+  <div>
+    <p class="empty-note">{copy(lang).findus_soon}</p>
+    <a class="link-arrow" href={href(lang, '/contact/')}>{t(lang, 'cta.contact')}</a>
+  </div>
+)}
+
+{stores.length > 0 && (
+  <section aria-labelledby="stores-title" style="margin-bottom:56px">
+    <div class="section-head"><H class="section-label" id="stores-title">{t(lang, 'findus.stores')}</H></div>
+    <div class="locations">
+      {stores.map(s => {
+        const photo = img(s.data.photo);
+        const hours = lang === 'de' ? s.data.hours_de : s.data.hours_en;
+        return (
+          <article class="location">
+            {photo && <div class="location__media"><Picture src={photo} alt={s.data.name} widths={[480, 800]} sizes="(max-width: 560px) 100vw, 33vw" formats={['webp']} loading="lazy" /></div>}
+            {s.data.neighbourhood && <p class="location__meta">{s.data.neighbourhood}</p>}
+            <h3>{s.data.name}</h3>
+            <p>{s.data.address}</p>
+            {hours && <p class="location__hours muted">{hours}</p>}
+            <div class="location__links">
+              <a class="link-arrow" href={directions(s.data.name, s.data.address, s.data.mapsUrl)} target="_blank" rel="noopener"
+                 data-track="get_directions" data-track-params={JSON.stringify({ location_name: s.data.name, location_type: 'store' })}>{t(lang, 'cta.directions')}</a>
+              {s.data.website && <a class="link-arrow" href={s.data.website} target="_blank" rel="noopener">{t(lang, 'cta.website')}</a>}
+              {s.data.instagram && <a class="link-arrow" href={ig(s.data.instagram)} target="_blank" rel="noopener">Instagram</a>}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+)}
+
+{hasAny && (
+  <section aria-labelledby="events-title">
+    <div class="section-head"><H class="section-label" id="events-title">{t(lang, 'findus.events')}</H></div>
+    <div class="events" data-event-list hidden={events.length === 0}>
+      {events.map(e => {
+        const hours = lang === 'de' ? e.data.hours_de : e.data.hours_en;
+        return (
+          <article class="event" data-event-end={iso(e.data.endDate ?? e.data.startDate)}>
+            <div>
+              <div class="event__date">{dateRange(e.data.startDate, e.data.endDate)}</div>
+              <div class="muted">{t(lang, e.data.type === 'popup' ? 'findus.popup' : 'findus.market')}</div>
+            </div>
+            <div>
+              <h3>{e.data.link ? <a class="text-link" href={e.data.link} target="_blank" rel="noopener">{e.data.title}</a> : e.data.title}</h3>
+              <p>{[e.data.venue, e.data.address].filter(Boolean).join(', ')}</p>
+              {hours && <p class="event__hours muted">{hours}</p>}
+            </div>
+            {e.data.address && (
+              <a class="link-arrow" href={directions(e.data.venue || e.data.title, e.data.address)} target="_blank" rel="noopener"
+                 data-track="get_directions" data-track-params={JSON.stringify({ location_name: e.data.title, location_type: 'event' })}>{t(lang, 'cta.directions')}</a>
+            )}
+          </article>
+        );
+      })}
+    </div>
+    <p data-events-empty hidden={events.length > 0}>
+      {t(lang, 'findus.noEvents')} {site.instagram && <a class="text-link" href={ig(site.instagram)} target="_blank" rel="noopener">{t(lang, 'findus.followInstagram')}</a>}
+    </p>
+  </section>
+)}

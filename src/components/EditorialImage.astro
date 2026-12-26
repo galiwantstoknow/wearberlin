@@ -1,0 +1,26 @@
+---
+/* One of the five replaceable editorial placements (src/data/editorial.json). */
+import { Picture } from 'astro:assets';
+import editorial from '../data/editorial.json';
+import { img, type Lang } from '../lib/site';
+
+interface Props {
+  name: keyof typeof editorial;
+  lang: Lang;
+  eager?: boolean;
+  sizes?: string;
+}
+const { name, lang, eager = false, sizes = '(max-width: 560px) 100vw, 50vw' } = Astro.props;
+const e = editorial[name];
+---
+<figure class="editorial-img" style={`--focus-d:${e.focusDesktop};--focus-m:${e.focusMobile}`}>
+  <Picture
+    src={img(e.image)}
+    alt={lang === 'de' ? e.alt_de : e.alt_en}
+    widths={[640, 960, 1280, 1600]}
+    sizes={sizes}
+    formats={['webp']}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+  />
+</figure>

@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import EditorialImage from '../components/EditorialImage.astro';
+import { copy, href, t, type Lang } from '../lib/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = copy(lang);
+---
+<Base lang={lang} path="/about/" title={t(lang, 'nav.about')} description={t(lang, 'meta.about')}>
+  <section class="intro" style="padding-top:64px">
+    <div>
+      <h1 class="headline">{c.about_headline}</h1>
+      <p class="subline">{c.about_sub}</p>
+    </div>
+  </section>
+  <section class="diptych" aria-label="WEAR BERLIN campaign">
+    <EditorialImage name="hero2" lang={lang} eager />
+    <EditorialImage name="details2" lang={lang} />
+  </section>
+  <section class="text-page" style="padding-bottom:0">
+    <p class="lead">{c.about_body1}</p>
+    <p class="lead">{c.about_body2}</p>
+    <p class="lead">{c.statement}</p>
+  </section>
+  <section class="about-split">
+    <div>
+      <h2>{c.about_split_title}</h2>
+      <p class="muted">{c.about_split}</p>
+    </div>
+    <div>
+      <h2>{c.about_personal_title}</h2>
+      <p class="muted">{c.about_personal}</p>
+    </div>
+  </section>
+  <section class="feature" aria-label="DO NER">
+    <EditorialImage name="feature" lang={lang} sizes="100vw" />
+  </section>
+  <section class="statement">
+    <h2 class="headline">TWO FORMS. ONE CITY.</h2>
+    <div class="accent-bar" aria-hidden="true"></div>
+    <div class="actions" style="margin-top:0">
+      <a class="link-arrow" href={href(lang, '/collection/')}>{t(lang, 'cta.exploreCollection')}</a>
+      <a class="link-arrow" href={href(lang, '/find-us/')}>{t(lang, 'cta.findUs')}</a>
+    </div>
+  </section>
+  <section class="section section--grey">
+    <div class="split-cta">
+      <div>
+        <h2 class="headline">{c.partners_title}</h2>
+        <p class="subline">{c.partners_text}</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href={href(lang, '/partners/')}>{t(lang, 'cta.becomeStockist')}</a>
+      </div>
+    </div>
+  </section>
+</Base>
